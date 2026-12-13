@@ -44,7 +44,7 @@ jobs:
             org.opencontainers.image.url=https://github.com/lingyung9610/iptv-sources
             org.opencontainers.image.source=https://github.com/lingyung9610/iptv-sources
             org.opencontainers.image.licenses=GPL-3.0-only
-            org.opencontainers.image.vendor=yunnysunny
+            org.opencontainers.image.vendor=lingyung9610
 
       - name: Build and push
         uses: docker/build-push-action@v6
