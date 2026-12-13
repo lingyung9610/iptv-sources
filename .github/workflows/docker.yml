@@ -41,8 +41,8 @@ jobs:
           labels: |
             org.opencontainers.image.title=iptv-sources
             org.opencontainers.image.description=自动更新的 IPTV 直播源（M3U/TXT/TVBox）与静态 EPG；镜像内 nginx:80 提供 m3u 目录，cron 定时抓取。
-            org.opencontainers.image.url=https://github.com/yunnysunny/iptv-sources
-            org.opencontainers.image.source=https://github.com/yunnysunny/iptv-sources
+            org.opencontainers.image.url=https://github.com/lingyung9610/iptv-sources
+            org.opencontainers.image.source=https://github.com/lingyung9610/iptv-sources
             org.opencontainers.image.licenses=GPL-3.0-only
             org.opencontainers.image.vendor=yunnysunny
 
