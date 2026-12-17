@@ -60,11 +60,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PROJECT_NAME: ${{ vars.PROJECT_NAME || secrets.PROJECT_NAME }}
         run: |
+          # 检查是否配置了 Cloudflare API Token
           if [ -n "${CLOUDFLARE_API_TOKEN}" ]; then
+            # 1. 生成静态文件
             pnpm static
+            # 2. 打印目录结构（可选，用于调试）
             tree m3u
+             # 3. 直接部署到 Cloudflare Pages
             npx wrangler pages deploy m3u --project-name="${PROJECT_NAME}"
-             # 【关键】部署成功后，直接退出当前步骤，跳过下方的 Git 操作
+           # 【关键】部署成功后，直接退出当前步骤，跳过下方的 Git 操作
             exit 0
           fi
            # 如果没有配置 Token，才会执行到这里
@@ -74,6 +78,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # 创建空提交以触发基于 Git 的构建流程
           git commit --allow-empty -m "chore: schedule refresh (trigger Cloudflare Pages build)"
+          # 推送到远程仓库
           git push
 
       # - name: "Jekyll theme"
